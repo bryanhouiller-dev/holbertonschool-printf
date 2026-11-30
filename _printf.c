@@ -15,13 +15,15 @@ int _printf(const char *format, ...)
             write(1, &format[i], 1);
 	    count++;
         }
+	}
 	else
 	{
 		i++;
 		if (format[i] == '\0')
-	{
+		{
 		  va_end(args);
-	}
+		}
+	}	
 	if (format[i] == 'c')
 	{ 
 		char c = va_arg(args, int);
@@ -29,12 +31,12 @@ int _printf(const char *format, ...)
 		count++;
 	}
 	else if (format[i] == 's')
-    	{
+    {
 		char *str = va_arg(args, char *);
 		int j = 0;
 
    		while (str[j] != '\0')
-	{
+		{
         	write(1, &str[j], 1);
 		j++;
 		count++;
