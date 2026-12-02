@@ -19,6 +19,7 @@ Seules les fonctions et macros suivantes sont autorisées dans le projet :
 - `va_end` (`man 3 va_end`).
 - `va_copy` (`man 3 va_copy`).
 - `va_arg` (`man 3 va_arg`).
+*(C'est quoi la fonction va_list ? _printf ne connaît ni le nombre ni le type des arguments supplémentaires à la compilation. J'utilise va_list args comme curseur : va_start(args, format) l'initialise après format, chaque spécificateur (%c, %s) appelle un helper recevant va_list *args qui consomme l'argument courant via va_arg et fait avancer le curseur pour l'appel suivant, et va_end(args) ferme proprement la liste avant tout return.)*
 
 ### Implications techniques de ces contraintes
 
