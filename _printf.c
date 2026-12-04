@@ -33,16 +33,21 @@ int _printf(const char *format, ...)
                 i++;
             }
             else
+            {
                 result = write(1, &format[i], 1);
+            }
         }
         else
+        {
             result = write(1, &format[i], 1);
+        }
 
         if (result == -1)
         {
             va_end(args);
             return (-1);
         }
+
         count += result;
         i++;
     }
