@@ -11,8 +11,8 @@
  */
 typedef struct format
 {
-    char specifier;
-    int (*func)(va_list *args);
+	char specifier;
+	int (*func)(va_list *args);
 } format_t;
 
 int _printf(const char *format, ...);
