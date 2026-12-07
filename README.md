@@ -1,11 +1,10 @@
-
 <div align="center">
 
 # 🖨️ _printf
 
 ### Recréation de la fonction printf en langage C
 
-**Holberton School — Projet en binôme**
+**Holberton School — Projet en groupe de trois**
 
 ![Language](https://img.shields.io/badge/Langage-C-blue)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-20.04-orange)
@@ -16,7 +15,11 @@
 
 ---
 
-## 📖 Présentation du projet
+> « Allez, c’est facile, printf c’est juste de l’affichage, on règle ça en dix minutes ! »
+
+Phrase prononcée juste avant de se battre avec `va_arg` et ses trois acolytes, `malloc` et son meilleur pote `free`, sans oublier cette bonne vieille Betty.
+
+## Présentation du projet
 
 Dans le cadre de notre formation à Holberton School,
 nous réalisons notre propre implémentation de la
@@ -26,7 +29,7 @@ Ce projet consiste à reproduire progressivement le
 comportement de la fonction originale, sans utiliser
 directement celle-ci.
 
-## 🎯 Objectifs pédagogiques
+## Objectifs pédagogiques
 
 - Comprendre le fonctionnement interne de `printf`.
 - Manipuler les fonctions variadiques.
@@ -34,13 +37,13 @@ directement celle-ci.
 - Parcourir et analyser des chaînes de caractères.
 - Gérer les spécificateurs de format.
 - Comprendre la gestion des erreurs.
-- Apprendre à travailler en binôme avec Git et GitHub.
+- Apprendre à travailler en équipe avec Git et GitHub.
 - Respecter les normes de programmation de Holberton School.
 
 ---
 
 
-## 📑 Sommaire
+## Sommaire
 
 - [Présentation du projet](#présentation-du-projet)
 - [Objectifs pédagogiques](#objectifs-pédagogiques)
@@ -51,7 +54,6 @@ directement celle-ci.
 - [Fonctionnement de notre printf](#fonctionnement-de-notre-printf)
 - [Spécificateurs de format](#spécificateurs-de-format)
 - [Architecture du projet](#architecture-du-projet)
-- [Organigramme](#organigramme)
 - [Explication du code](#explication-du-code)
 - [Gestion des erreurs](#gestion-des-erreurs)
 - [Compilation](#compilation)
@@ -63,7 +65,7 @@ directement celle-ci.
 ---
 
 
-## 📋 Règles et contraintes
+## Règles et contraintes
 
 Ce projet doit respecter plusieurs contraintes techniques
 afin de garantir un code propre, structuré et maintenable.
@@ -79,12 +81,12 @@ afin de garantir un code propre, structuré et maintenable.
 | Protéger les fichiers d'en-tête | Éviter les inclusions multiples. |
 | Terminer les fichiers par une nouvelle ligne | Respecter les conventions des fichiers sources. |
 | Créer un fichier `README.md` | Documenter le fonctionnement du projet. |
-| Utiliser un dépôt GitHub commun | Faciliter le travail en binôme. |
+| Utiliser un dépôt GitHub commun | Faciliter le travail en équipe. |
 
 ---
 
 
-## ✅ Fonctions et macros autorisées
+## Fonctions et macros autorisées
 
 Le projet limite les fonctions externes et les macros
 utilisables afin de nous obliger à construire notre
@@ -97,7 +99,7 @@ propre logique de programmation.
 | `free()` | `<stdlib.h>` | Libérer la mémoire allouée. | Non utilisée actuellement |
 | `va_start()` | `<stdarg.h>` | Initialiser le parcours des arguments. | Utilisée |
 | `va_arg()` | `<stdarg.h>` | Récupérer un argument supplémentaire. | Utilisée |
-| `va_end()` | `<stdarg.h>` | Terminer le parcours des arguments. | Utilisée, à finaliser |
+| `va_end()` | `<stdarg.h>` | Terminer le parcours des arguments. | Utilisée |
 | `va_copy()` | `<stdarg.h>` | Copier l'état d'une liste d'arguments. | Non utilisée actuellement |
 
 ### Pourquoi utiliser write() ?
@@ -152,7 +154,7 @@ implémentation nécessitait plusieurs parcours des arguments.
 ---
 
 
-## ❌ Fonctions interdites
+## Fonctions interdites
 
 Les fonctions externes qui ne figurent pas dans la liste
 des fonctions autorisées ne doivent pas être utilisées
@@ -197,7 +199,7 @@ implémentation de `_printf`.
 ---
 
 
-## 🧠 Notions techniques
+## Notions techniques
 
 ### 1. Le prototype de notre fonction
 
@@ -353,7 +355,7 @@ Une deuxième boucle permet de parcourir les chaînes
 reçues avec le spécificateur `%s`.
 
 ```c
-while (str[j] != '\0')
+while (str[len] != '\0')
 ```
 
 ### 6. Les variables et les compteurs
@@ -361,20 +363,20 @@ while (str[j] != '\0')
 | Variable | Type | Rôle |
 | :--- | :--- | :--- |
 | `i` | `int` | Parcourir la chaîne format. |
-| `j` | `int` | Parcourir une chaîne reçue avec `%s`. |
+| `len` | `int` | Parcourir une chaîne reçue avec `%s`. |
 | `count` | `int` | Compter les caractères affichés. |
 | `c` | `char` | Stocker un caractère à afficher. |
 | `str` | `char *` | Pointer vers une chaîne à afficher. |
 | `args` | `va_list` | Gérer les arguments supplémentaires. |
 
-Les variables `i`, `j` et `count` sont initialisées
+Les variables `i`, `len` et `count` sont initialisées
 à zéro avant leur utilisation.
 
 L'opérateur `++` permet d'augmenter leur valeur de 1.
 
 ```c
 i++;
-j++;
+len++;
 count++;
 ```
 
@@ -402,11 +404,10 @@ suivant pour identifier le spécificateur de format.
 | `'0'` | Caractère représentant le chiffre zéro. |
 | `0` | Valeur numérique entière zéro. |
 
-Nous prévoyons de vérifier les pointeurs avant de
+Nous vérifions les pointeurs avant de
 les utiliser afin d'éviter les accès mémoire invalides.
 
-Pour une chaîne NULL reçue avec `%s`, nous souhaitons
-afficher `(null)`.
+Pour une chaîne NULL reçue avec `%s`, nous choisissons d’afficher `(null)`.
 
 Ce comportement est un choix d'implémentation et
 n'est pas garanti par la norme C pour printf.
@@ -428,8 +429,16 @@ Nous utilisons également des protections d'inclusion :
 #ifndef MAIN_H
 #define MAIN_H
 
-/* Inclusions et p
-## ⚙️ Fonctionnement de notre printf
+/* Inclusions et prototypes */
+
+#endif
+```
+
+Ces protections évitent les inclusions multiples.
+
+---
+
+## Fonctionnement de notre printf
 
 Notre fonction repose sur l'analyse progressive
 de la chaîne de format.
@@ -477,14 +486,70 @@ Valeur de retour attendue :
 ```
 
 ---
-rototypes */
 
-#endif
+## Spécificateurs de format
+
+| Format | Description | Exemple |
+|---|---|---|
+| `%c` | Caractère | A |
+| `%s` | Chaîne | Holberton |
+| `%%` | Pourcentage littéral | % |
+| `%d` | Entier décimal signé | -42 |
+| `%i` | Entier décimal signé | 42 |
+
+## Architecture du projet
+
+| Fichier | Rôle |
+|---|---|
+| `_printf.c` | Fonction principale et `handle_format()` |
+| `get_function.c` | Sélection de la conversion par pointeur de fonction |
+| `print_char.c` | Conversion `%c` |
+| `print_string.c` | Conversion `%s` |
+| `print_percent.c` | Conversion `%%` |
+| `print_numbers.c` | Conversions `%d` et `%i` |
+| `main.h` | Prototypes et structures |
+| `tests/main.c` | Programme de test |
+| `README.md` | Documentation |
+
+## Explication du code
+
+`get_function()` associe chaque spécificateur pris en charge à un pointeur de fonction. `handle_format()` traite les caractères ordinaires et les conversions. Les fonctions de conversion reçoivent un pointeur vers `va_list` pour avancer dans la même liste d’arguments.
+
+`print_number()` traite les entiers signés. `print_digits()` utilise la récursivité pour afficher les chiffres dans le bon ordre. L’arithmétique non signée permet de gérer la magnitude de `INT_MIN`.
+
+## Gestion des erreurs
+
+Un format NULL ou un `%` final isolé entraîne un retour de `-1`. Une chaîne NULL reçue avec `%s` est remplacée par `(null)`. La propagation des erreurs de `write()` dans toutes les fonctions de conversion reste à vérifier.
+
+## Compilation
+
+```bash
+gcc -Wall -Werror -Wextra -pedantic -std=gnu89 *.c tests/main.c -o /tmp/printf_test
+/tmp/printf_test
 ```
 
-Ces protections évitent que le contenu du fichier
-d'en-tête soit inclus plusieurs fois dans une même
-unité de compilation.
+Le fichier de test reste dans `tests/`, pas à la racine.
 
----
+## Tests
+
+Les tests locaux précédents ont affiché correctement le texte ordinaire, `%c`, `%s`, `%%`, les entiers positifs et négatifs, zéro, `INT_MAX`, `INT_MIN` et les formats mixtes. Le test de longueur affichait `14 / 14`.
+
+```bash
+betty *.c *.h tests/main.c
 ```
+
+## Progression du projet
+
+Les conversions des tâches 0 et 1 sont implémentées. La validation par le correcteur officiel reste à confirmer.
+
+## Compétences acquises
+
+- Arguments variadiques et pointeurs de fonctions.
+- Parcours de chaînes et conversions numériques.
+- Récursivité, compilation stricte et travail collaboratif avec Git.
+
+## Auteurs
+
+- Bryan
+- AD
+- Océane (Pandoux74)
